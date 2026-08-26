@@ -22,11 +22,15 @@
     CAD: { sym: 'C$',     gap: false, label: 'CAD' }
   };
 
-  /* Monthly retainer per tier, per market. */
+  /* Monthly retainer per tier, per market.
+
+     Scale carries no entry on purpose. It is quoted per clinic, and its card
+     declares data-quote in the markup, so no figure for it exists anywhere in
+     this file. Leaving a stale number here would publish it to anybody who
+     opens the page source. */
   var MONTHLY = {
-    answer: { GBP:  20, USD:  25, EUR:  24, AED:  99, AUD:  39, CAD:  35 },
-    grow:   { GBP:  70, USD:  89, EUR:  79, AED: 349, AUD: 139, CAD: 125 },
-    scale:  { GBP: 200, USD: 249, EUR: 229, AED: 949, AUD: 399, CAD: 359 }
+    answer: { GBP: 20, USD: 25, EUR: 24, AED:  99, AUD:  39, CAD:  35 },
+    grow:   { GBP: 70, USD: 89, EUR: 79, AED: 349, AUD: 139, CAD: 125 }
   };
 
   var MONTHS_PER_YEAR_BILLED = 10;
@@ -75,6 +79,10 @@
       var unit = MONEY[state.money];
 
       root.querySelectorAll('[data-tier]').forEach(function (card) {
+        /* A quoted tier keeps whatever the markup says, through every
+           currency and billing change. */
+        if (card.hasAttribute('data-quote')) return;
+
         var key = card.getAttribute('data-tier');
         var base = MONTHLY[key];
         if (!base) return;

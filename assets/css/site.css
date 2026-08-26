@@ -1700,3 +1700,13 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.15); }
   white-space: normal;
   text-align: center;
 }
+
+/* A quoted tier shows words where the others show a figure, so it drops the
+   tabular mono treatment meant for numerals. */
+.tier[data-quote] .tier-num {
+  font-family: var(--sans);
+  font-size: clamp(1.5rem, 1.2rem + .9vw, 1.9rem);
+  font-variant-numeric: normal;
+  letter-spacing: -.02em;
+}
+.tier[data-quote] .tier-price { gap: 0; }
