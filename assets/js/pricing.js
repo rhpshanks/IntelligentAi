@@ -29,8 +29,8 @@
      this file. Leaving a stale number here would publish it to anybody who
      opens the page source. */
   var MONTHLY = {
-    answer: { GBP: 19, USD: 24, EUR: 22, AED:  89, AUD:  35, CAD:  33 },
-    grow:   { GBP: 59, USD: 79, EUR: 69, AED: 279, AUD: 109, CAD:  99 }
+    presence: { GBP: 19, USD: 24, EUR: 22, AED:  89, AUD:  35, CAD:  33 },
+    answer:   { GBP: 59, USD: 79, EUR: 69, AED: 279, AUD: 109, CAD:  99 }
   };
 
   var MONTHS_PER_YEAR_BILLED = 10;
