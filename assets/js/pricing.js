@@ -24,9 +24,9 @@
 
   /* Monthly retainer per tier, per market. */
   var MONTHLY = {
-    answer: { GBP:  499, USD:  649, EUR:  579, AED:  2400, AUD:  999, CAD:  899 },
-    grow:   { GBP: 1199, USD: 1549, EUR: 1399, AED:  5700, AUD: 2399, CAD: 2149 },
-    scale:  { GBP: 2499, USD: 3199, EUR: 2899, AED: 11800, AUD: 4999, CAD: 4499 }
+    answer: { GBP:  20, USD:  25, EUR:  24, AED:  99, AUD:  39, CAD:  35 },
+    grow:   { GBP:  70, USD:  89, EUR:  79, AED: 349, AUD: 139, CAD: 125 },
+    scale:  { GBP: 200, USD: 249, EUR: 229, AED: 949, AUD: 399, CAD: 359 }
   };
 
   var MONTHS_PER_YEAR_BILLED = 10;
