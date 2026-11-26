@@ -22,15 +22,12 @@
     CAD: { sym: 'C$',     gap: false, label: 'CAD' }
   };
 
-  /* Monthly retainer per tier, per market.
-
-     Scale carries no entry on purpose. It is quoted per clinic, and its card
-     declares data-quote in the markup, so no figure for it exists anywhere in
-     this file. Leaving a stale number here would publish it to anybody who
-     opens the page source. */
+  /* Monthly retainer per tier, per market. Every tier carries a published
+     figure, so each card reads its own row here and nothing is quoted. */
   var MONTHLY = {
-    presence: { GBP: 19, USD: 24, EUR: 22, AED:  89, AUD:  35, CAD:  33 },
-    answer:   { GBP: 59, USD: 79, EUR: 69, AED: 279, AUD: 109, CAD:  99 }
+    presence: { GBP:  40, USD:  49, EUR:  45, AED: 189, AUD:  75, CAD:  69 },
+    answer:   { GBP:  70, USD:  89, EUR:  79, AED: 349, AUD: 139, CAD: 125 },
+    scale:    { GBP: 200, USD: 249, EUR: 229, AED: 949, AUD: 399, CAD: 359 }
   };
 
   var MONTHS_PER_YEAR_BILLED = 10;
