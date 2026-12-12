@@ -1710,3 +1710,68 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.15); }
   letter-spacing: -.02em;
 }
 .tier[data-quote] .tier-price { gap: 0; }
+
+/* --- 27. Promo strip -----------------------------------------------------
+   A slim announcement above the hero, pointing visitors at the one off
+   website offer. Additive only: it styles nothing that existed before.
+   ------------------------------------------------------------------------- */
+.promo-wrap { padding-top: clamp(1rem, 3vw, 1.6rem); }
+
+.promo {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .7rem;
+  padding: .65rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line));
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  font-size: var(--step--1);
+  color: var(--muted);
+  text-decoration: none;
+  transition: border-color 180ms var(--ease), background 180ms var(--ease);
+}
+.promo:hover { border-color: var(--accent); background: var(--surface-2); }
+
+.promo-tag {
+  flex: none;
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--accent);
+  border-radius: var(--r-pill);
+  padding: .2rem .55rem;
+}
+.promo-text { color: var(--text); }
+.promo svg { width: 15px; height: 15px; flex: none; color: var(--accent); }
+
+@media (max-width: 420px) {
+  .promo { border-radius: var(--r-md); }
+}
+
+/* --- 28. Header fit at the inline nav breakpoint -------------------------
+   The nav goes inline at 901px. Adding the websites link pushed the masthead
+   past the viewport between there and roughly 1000px, where body overflow
+   hidden clipped it silently rather than scrolling. Reclaiming the width from
+   the phone label is enough, and it leaves the nav breakpoint itself alone.
+   The label already hides below 640px, so the behaviour is not new.
+   ------------------------------------------------------------------------- */
+@media (min-width: 901px) and (max-width: 1000px) {
+  .header-call .label { display: none; }
+  .header-call { padding: .55rem .75rem; }
+  .nav a { padding-left: .55rem; padding-right: .55rem; }
+}
+
+/* --- 29. Affirmative tick list -------------------------------------------
+   The base .tick-list marker is a diagonal stroke in a circle. That reads as
+   neutral where it is used today (navigation hints, signals), but on a list
+   of what a price includes it reads as a negation. This modifier swaps the
+   stroke for an actual tick. Opt in only: nothing that existed changes.
+   ------------------------------------------------------------------------- */
+.tick-list--yes li::before {
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l4 4L19 7' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/64% 64% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l4 4L19 7' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/64% 64% no-repeat;
+}

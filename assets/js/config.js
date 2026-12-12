@@ -20,7 +20,7 @@ window.IS_CONFIG = {
      Contact form delivery, through Web3Forms. DORMANT: the contact page no
      longer carries a form, so nothing below runs today. It stays because the
      handler in site.js is guarded and costs nothing, and putting a form back
-     needs only the markup returning. */
+     needs only the markup returning.
 
      Both values below have to be set before background sending switches on.
      With either one empty the form keeps working through the visitor's own
