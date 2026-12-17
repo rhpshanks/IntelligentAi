@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/websites", "destination": "/", "permanent": true },
+    { "source": "/websites/", "destination": "/", "permanent": true },
+    { "source": "/services", "destination": "/", "permanent": true },
+    { "source": "/services/", "destination": "/", "permanent": true },
+    { "source": "/who-we-serve", "destination": "/", "permanent": true },
+    { "source": "/who-we-serve/", "destination": "/", "permanent": true }
+  ]
+}
